@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SDLD Dashboard</title>
+  <style>
+    body { font-family: Arial; background:#f4f6f8; }
+    table { width:100%; border-collapse:collapse; background:white; }
+    th, td { padding:10px; border:1px solid #ccc; text-align:center; }
+    th { background:#222; color:white; }
+    .allowed { color:green; font-weight:bold; }
+    .blocked { color:red; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<h2>🔐 SDLD Audit Dashboard</h2>
+<p>Total: {{ total }} | Allowed: {{ allowed }} | Blocked: {{ blocked }}</p>
+
+<table>
+  <tr>
+    <th>Time</th><th>Filename</th><th>Reason</th><th>Decision</th>
+  </tr>
+  {% for l in logs %}
+  <tr>
+    <td>{{ l.time }}</td>
+    <td>{{ l.filename }}</td>
+    <td>{{ l.reason }}</td>
+    <td class="{{ l.decision|lower }}">{{ l.decision }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>
